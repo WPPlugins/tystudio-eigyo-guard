@@ -1,0 +1,337 @@
+/*
+ * Eigyo Guard admin screen and dashboard widget.
+ *
+ * Every rule starts with the wrapper of the settings screen (.eguard-screen) or the id of
+ * the dashboard widget (#eigyo_guard_widget), so nothing here can style other parts of
+ * wp-admin (other plugins may use the same class names, for example in the admin menu).
+ * tests/run-tests.php checks this.
+ */
+
+.eguard-screen .eigyo-guard-panel {
+	max-width: 960px;
+	margin-top: 16px;
+}
+
+/* With the script, one tab at a time; without it, every tab one below the other. */
+.eguard-screen.eigyo-guard-js .eigyo-guard-panel {
+	display: none;
+}
+
+.eguard-screen.eigyo-guard-js .eigyo-guard-panel.is-active {
+	display: block;
+}
+
+.eguard-screen.eigyo-guard-js .eigyo-guard-panel-title {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(1px, 1px, 1px, 1px);
+	white-space: nowrap;
+}
+
+.eguard-screen .eigyo-guard-panel h3 {
+	margin: 1.6em 0 0.6em;
+	font-size: 1.15em;
+}
+
+/* Status band. */
+.eguard-screen .eigyo-guard-band {
+	margin: 12px 0;
+	padding: 2px 14px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-left: 4px solid #00a32a;
+}
+
+.eguard-screen .eigyo-guard-band.is-warning {
+	border-left-color: #dba617;
+}
+
+.eguard-screen .eigyo-guard-band.is-error {
+	border-left-color: #d63638;
+}
+
+/* This month's counts (settings screen and dashboard widget). */
+.eguard-screen .eigyo-guard-cards,
+#eigyo_guard_widget .eigyo-guard-cards {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin: 0 0 8px;
+}
+
+.eguard-screen .eigyo-guard-card,
+#eigyo_guard_widget .eigyo-guard-card {
+	flex: 1 1 140px;
+	margin: 0;
+	padding: 12px 14px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+}
+
+.eguard-screen .eigyo-guard-card .eigyo-guard-num,
+#eigyo_guard_widget .eigyo-guard-card .eigyo-guard-num {
+	display: block;
+	font-size: 1.9em;
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+.eguard-screen .eigyo-guard-card .eigyo-guard-label,
+#eigyo_guard_widget .eigyo-guard-card .eigyo-guard-label {
+	display: block;
+	color: #50575e;
+}
+
+.eguard-screen .eigyo-guard-card.is-sales .eigyo-guard-num,
+#eigyo_guard_widget .eigyo-guard-card.is-sales .eigyo-guard-num {
+	color: #b32d2e;
+}
+
+#eigyo_guard_widget .eigyo-guard-cards {
+	gap: 8px;
+}
+
+#eigyo_guard_widget .eigyo-guard-card {
+	flex-basis: 90px;
+	padding: 8px 10px;
+}
+
+#eigyo_guard_widget .eigyo-guard-card .eigyo-guard-num {
+	font-size: 1.5em;
+}
+
+#eigyo_guard_widget .eigyo-guard-when {
+	color: #50575e;
+}
+
+/* Kinds of sales messages. */
+.eguard-screen .eigyo-guard-kinds {
+	max-width: 480px;
+	margin: 0;
+}
+
+.eguard-screen .eigyo-guard-kinds li {
+	display: flex;
+	justify-content: space-between;
+	margin: 0;
+	padding: 4px 0;
+	border-bottom: 1px solid #dcdcde;
+}
+
+/* Recent checks. */
+.eguard-screen .eigyo-guard-log tr.is-sales td:first-child {
+	box-shadow: inset 4px 0 0 #d63638;
+}
+
+.eguard-screen .eigyo-guard-inline {
+	display: inline-block;
+	margin: 0;
+}
+
+.eguard-screen .eigyo-guard-actions {
+	margin: 16px 0;
+}
+
+.eguard-screen .eigyo-guard-actions .button,
+.eguard-screen .eigyo-guard-actions .button-link {
+	vertical-align: middle;
+	margin-right: 8px;
+}
+
+/* First-run questions. */
+.eguard-screen .eigyo-guard-setup {
+	margin: 12px 0 20px;
+	padding: 4px 18px 12px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-left: 4px solid #2271b1;
+}
+
+.eguard-screen .eigyo-guard-setup fieldset {
+	min-width: 0;
+	margin: 12px 0;
+}
+
+.eguard-screen .eigyo-guard-setup input.regular-text {
+	max-width: 100%;
+}
+
+.eguard-screen .eigyo-guard-setup legend {
+	margin-bottom: 6px;
+	font-weight: 600;
+}
+
+.eguard-screen .eigyo-guard-missing {
+	margin: 0 0 6px;
+	color: #b32d2e;
+	font-weight: 600;
+}
+
+.eguard-screen .eigyo-guard-preview {
+	display: block;
+	max-width: 640px;
+	margin: 0 0 6px;
+	padding: 6px 10px;
+	background: #f6f7f7;
+	border: 1px dashed #c3c4c7;
+}
+
+/* "Try a message". */
+.eguard-screen .eigyo-guard-try textarea {
+	max-width: 760px;
+}
+
+.eguard-screen .eigyo-guard-result,
+.eguard-screen .eigyo-guard-accuracy,
+.eguard-screen .eguard-pro-offer,
+.eguard-screen .eigyo-guard-learn {
+	max-width: 760px;
+	margin: 16px 0;
+	padding: 4px 16px 8px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-left: 4px solid #00a32a;
+}
+
+.eguard-screen .eigyo-guard-result.is-sales {
+	border-left-color: #d63638;
+}
+
+.eguard-screen .eigyo-guard-accuracy,
+.eguard-screen .eguard-pro-offer {
+	border-left-color: #8c8f94;
+}
+
+.eguard-screen .eigyo-guard-learn {
+	border-left-color: #dba617;
+}
+
+.eguard-screen .eigyo-guard-result ul,
+.eguard-screen .eigyo-guard-list {
+	margin: 0 0 12px 1.5em;
+	list-style: disc;
+}
+
+/* Help. */
+.eguard-screen .eigyo-guard-help {
+	max-width: 760px;
+}
+
+.eguard-screen .eigyo-guard-help ol {
+	margin-left: 1.5em;
+}
+
+.eguard-screen .eigyo-guard-copied {
+	margin-left: 8px;
+	color: #00a32a;
+}
+
+/* Forms. */
+.eguard-screen .eigyo-guard-forms td {
+	vertical-align: top;
+}
+
+/*
+ * Recent checks and Forms tab as tables (wider than a phone): dates, short headings and the
+ * "Do not judge" label stay on one line; form names wrap only where a line may break;
+ * the column of reasons takes the remaining space.
+ */
+@media screen and (min-width: 601px) {
+	.eguard-screen table.eigyo-guard-log th,
+	.eguard-screen table.eigyo-guard-forms th,
+	.eguard-screen table.eigyo-guard-log td.eigyo-guard-log-when,
+	.eguard-screen table.eigyo-guard-forms td label {
+		white-space: nowrap;
+	}
+
+	.eguard-screen table.eigyo-guard-log td:nth-child(2),
+	.eguard-screen table.eigyo-guard-forms td.eigyo-guard-form-title {
+		min-width: 7em;
+		word-break: keep-all;
+		overflow-wrap: anywhere;
+	}
+
+	.eguard-screen table.eigyo-guard-log td:nth-child(2) {
+		width: 9em;
+	}
+
+	.eguard-screen table.eigyo-guard-log td:nth-child(4) {
+		width: 9em;
+		overflow-wrap: anywhere;
+	}
+
+	.eguard-screen table.eigyo-guard-log td:nth-child(5) {
+		width: 11em;
+	}
+}
+
+@media screen and (max-width: 782px) {
+	.eguard-screen .button {
+		max-width: 100%;
+		height: auto;
+		white-space: normal;
+	}
+
+	.eguard-screen .eigyo-guard-log,
+	.eguard-screen .eigyo-guard-forms {
+		display: block;
+		overflow-x: auto;
+	}
+}
+
+/* Forms tab and recent checks on a phone: one block per row, a label above each value. */
+@media screen and (max-width: 600px) {
+	.eguard-screen table.eigyo-guard-forms,
+	.eguard-screen table.eigyo-guard-forms tbody,
+	.eguard-screen table.eigyo-guard-forms tr,
+	.eguard-screen table.eigyo-guard-forms td,
+	.eguard-screen table.eigyo-guard-log,
+	.eguard-screen table.eigyo-guard-log tbody,
+	.eguard-screen table.eigyo-guard-log tr,
+	.eguard-screen table.eigyo-guard-log td {
+		display: block;
+		width: auto;
+		overflow: visible;
+	}
+
+	.eguard-screen table.eigyo-guard-forms thead,
+	.eguard-screen table.eigyo-guard-log thead {
+		display: none;
+	}
+
+	.eguard-screen table.eigyo-guard-forms tr,
+	.eguard-screen table.eigyo-guard-log tr {
+		padding: 8px 0;
+		border-bottom: 1px solid #c3c4c7;
+	}
+
+	.eguard-screen table.eigyo-guard-forms td,
+	.eguard-screen table.eigyo-guard-log td {
+		padding: 4px 12px;
+	}
+
+	.eguard-screen table.eigyo-guard-log tr.is-sales {
+		box-shadow: inset 4px 0 0 #d63638;
+	}
+
+	.eguard-screen table.eigyo-guard-log tr.is-sales td:first-child {
+		box-shadow: none;
+	}
+
+	.eguard-screen table.eigyo-guard-forms td.eigyo-guard-form-title,
+	.eguard-screen table.eigyo-guard-log td.eigyo-guard-log-when {
+		font-size: 1.1em;
+		font-weight: 600;
+	}
+
+	.eguard-screen table.eigyo-guard-forms td[data-label]::before,
+	.eguard-screen table.eigyo-guard-log td[data-label]::before {
+		content: attr(data-label);
+		display: block;
+		color: #50575e;
+		font-weight: 600;
+	}
+}
